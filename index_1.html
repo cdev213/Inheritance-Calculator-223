@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindu Succession Calculator - Complete Legal Hierarchy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Step 1 of 5</div>
+    </div>
+
+    <!-- Page 1: Landing -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <div class="form-card landing-card">
+                <h1>Hindu Succession Calculator</h1>
+                <h2>Complete Legal Compliant Calculator with Full Heir Hierarchy (Class I-IV)</h2>
+                
+                <div class="navigation">
+                    <button class="btn btn--primary btn--lg" id="startBtn">Start Calculation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Deceased Details -->
+    <div class="page" id="page2">
+        <div class="container">
+            <div class="form-card">
+                <h2>Deceased Person Details</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="deceasedName">Name of deceased *</label>
+                    <input type="text" class="form-control" id="deceasedName" required autocomplete="name" placeholder="Enter full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Gender *</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="dateOfDeath">Date of death *</label>
+                    <input type="text" class="form-control" id="dateOfDeath" required 
+                           placeholder="DD/MM/YYYY or DD-MM-YYYY" autocomplete="off">
+                    <div class="validation-note">Enter date in DD/MM/YYYY format (e.g., 15/01/2023)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="maritalStatus">Marital status at death *</label>
+                    <select class="form-control" id="maritalStatus" required>
+                        <option value="">Select status</option>
+                        <option value="married">Married</option>
+                        <option value="widowed">Widowed</option>
+                        <option value="unmarried">Unmarried</option>
+                    </select>
+                </div>
+
+                <!-- Hindu Female Property Source -->
+                <div id="hinduFemaleSection" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label">Property Source (Hindu Females) *</label>
+                        <div class="radio-group">
+                            <input type="radio" id="generalProperty" name="propertySource" value="general">
+                            <label for="generalProperty">
+                                General Property
+                                <span class="tooltip" title="Self-acquired or inherited from sources other than father/mother/husband">ⓘ</span>
+                            </label>
+                            <input type="radio" id="fatherMother" name="propertySource" value="inherited_from_father_mother">
+                            <label for="fatherMother">
+                                Inherited from Father/Mother
+                                <span class="tooltip" title="Special succession rules apply under Section 15(2)">ⓘ</span>
+                            </label>
+                            <input type="radio" id="husband" name="propertySource" value="inherited_from_husband">
+                            <label for="husband">
+                                Inherited from Husband/Father-in-law
+                                <span class="tooltip" title="Returns to husband's heirs in absence of children">ⓘ</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn2">Previous</button>
+                    <button class="btn btn--primary" id="nextBtn2">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Complete Heirs Information -->
+    <div class="page" id="page3">
+        <div class="container">
+            <div class="form-card">
+                <h2>Complete Heir Selection - All Legal Classes</h2>
+                <div class="heirs-counter">
+                    <span id="heirsCount">Total heirs: 0</span>
+                    <span id="wivesCount" class="wives-counter hidden">Wives: 0</span>
+                </div>
+
+                <!-- Multiple Wives Management Section -->
+                <div id="wivesSection" class="wives-management hidden">
+                    <h3>⚖️ Multiple Wives Management (Hindu Marriage Act 1955 Compliance)</h3>
+                    <div class="legal-warning">
+                        <strong>Critical Legal Rule:</strong> Marriages after May 18, 1955 are VOID if existing wife is present
+                    </div>
+                    <div id="wivesContainer"></div>
+                    <div class="wives-summary">
+                        <div id="wivesSummary"></div>
+                        <button class="btn btn--secondary" id="addWifeBtn">+ Add Another Wife</button>
+                    </div>
+                </div>
+
+                <!-- Complete Heir Hierarchy Selection -->
+                <div class="heir-hierarchy-section">
+                    <h3>Complete Heir Hierarchy - All Four Classes</h3>
+                    
+                    <!-- Class I Heirs -->
+                    <div class="heir-section" id="class1Section">
+                        <h3 class="class-title">
+                            Class I Heirs 
+                            <span class="class-badge class-1">Priority 1</span>
+                        </h3>
+                        <p class="class-desc">Primary heirs who exclude all other classes (Section 8 HSA)</p>
+                        
+                        <div class="heir-buttons">
+                            <button class="heir-btn" data-relationship="son" data-class="1">Son</button>
+                            <button class="heir-btn" data-relationship="daughter" data-class="1">Daughter</button>
+                            <button class="heir-btn" data-relationship="mother" data-class="1">Mother</button>
+                            <button class="heir-btn" data-relationship="son_of_predeceased_son" data-class="1">Son of predeceased son</button>
+                            <button class="heir-btn" data-relationship="daughter_of_predeceased_son" data-class="1">Daughter of predeceased son</button>
+                            <button class="heir-btn" data-relationship="widow_of_predeceased_son" data-class="1">Widow of predeceased son</button>
+                            <button class="heir-btn" data-relationship="son_of_predeceased_daughter" data-class="1">Son of predeceased daughter</button>
+                            <button class="heir-btn" data-relationship="daughter_of_predeceased_daughter" data-class="1">Daughter of predeceased daughter</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Class II Heirs -->
+                    <div class="heir-section" id="class2Section">
+                        <h3 class="class-title">
+                            Class II Heirs 
+                            <span class="class-badge class-2">Priority 2</span>
+                        </h3>
+                        <p class="class-desc">Inherit only if NO Class I heirs exist (Section 9 HSA)</p>
+                        
+                        <div class="heir-buttons">
+                            <button class="heir-btn" data-relationship="father" data-class="2">Father</button>
+                            <button class="heir-btn" data-relationship="sons_daughter" data-class="2">Son's daughter</button>
+                            <button class="heir-btn" data-relationship="sons_daughters_son" data-class="2">Son's daughter's son</button>
+                            <button class="heir-btn" data-relationship="sons_daughters_daughter" data-class="2">Son's daughter's daughter</button>
+                            <button class="heir-btn" data-relationship="brother" data-class="2">Brother</button>
+                            <button class="heir-btn" data-relationship="sister" data-class="2">Sister</button>
+                            <button class="heir-btn" data-relationship="paternal_grandfather" data-class="2">Father's father</button>
+                            <button class="heir-btn" data-relationship="paternal_grandmother" data-class="2">Father's mother</button>
+                            <button class="heir-btn" data-relationship="fathers_widow" data-class="2">Father's widow</button>
+                            <button class="heir-btn" data-relationship="brother_son" data-class="2">Brother's son</button>
+                            <button class="heir-btn" data-relationship="sister_son" data-class="2">Sister's son</button>
+                            <button class="heir-btn" data-relationship="brother_daughter" data-class="2">Brother's daughter</button>
+                            <button class="heir-btn" data-relationship="sister_daughter" data-class="2">Sister's daughter</button>
+                            <button class="heir-btn" data-relationship="fathers_brother" data-class="2">Father's brother</button>
+                            <button class="heir-btn" data-relationship="fathers_sister" data-class="2">Father's sister</button>
+                            <button class="heir-btn" data-relationship="maternal_grandfather" data-class="2">Mother's father</button>
+                            <button class="heir-btn" data-relationship="maternal_grandmother" data-class="2">Mother's mother</button>
+                            <button class="heir-btn" data-relationship="paternal_great_grandfather" data-class="2">Father's father's father</button>
+                            <button class="heir-btn" data-relationship="paternal_great_grandmother" data-class="2">Father's father's mother</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Class III - Agnates -->
+                    <div class="heir-section" id="class3Section">
+                        <h3 class="class-title">
+                            Class III - Agnates 
+                            <span class="class-badge class-3">Priority 3</span>
+                        </h3>
+                        <p class="class-desc">Male relatives through father's lineage (if no Class I & II) - Section 23 HSA</p>
+                        
+                        <div class="heir-buttons">
+                            <button class="heir-btn" data-relationship="paternal_uncle" data-class="3">Paternal Uncle</button>
+                            <button class="heir-btn" data-relationship="paternal_cousin_brother" data-class="3">Paternal Cousin (Male)</button>
+                            <button class="heir-btn" data-relationship="paternal_nephew" data-class="3">Paternal Nephew</button>
+                            <button class="heir-btn" data-relationship="father_brother_son" data-class="3">Father's Brother's Son</button>
+                            <button class="heir-btn" data-relationship="paternal_great_uncle" data-class="3">Paternal Great Uncle</button>
+                            <button class="heir-btn" data-relationship="father_paternal_uncle" data-class="3">Father's Paternal Uncle</button>
+                            <button class="heir-btn" data-relationship="fathers_fathers_brother" data-class="3">Father's father's brother</button>
+                            <button class="heir-btn" data-relationship="agnate_relative" data-class="3">Other Male Agnate</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Class IV - Cognates -->
+                    <div class="heir-section" id="class4Section">
+                        <h3 class="class-title">
+                            Class IV - Cognates 
+                            <span class="class-badge class-4">Priority 4</span>
+                        </h3>
+                        <p class="class-desc">Relatives through female lineage (if no Class I, II & III) - Section 23 HSA</p>
+                        
+                        <div class="heir-buttons">
+                            <button class="heir-btn" data-relationship="maternal_uncle" data-class="4">Maternal Uncle</button>
+                            <button class="heir-btn" data-relationship="maternal_grandfather_cog" data-class="4">Maternal Grandfather</button>
+                            <button class="heir-btn" data-relationship="maternal_grandmother_cog" data-class="4">Maternal Grandmother</button>
+                            <button class="heir-btn" data-relationship="mother_brother" data-class="4">Mother's Brother</button>
+                            <button class="heir-btn" data-relationship="mother_sister" data-class="4">Mother's Sister</button>
+                            <button class="heir-btn" data-relationship="maternal_cousin" data-class="4">Maternal Cousin</button>
+                            <button class="heir-btn" data-relationship="maternal_nephew" data-class="4">Maternal Nephew</button>
+                            <button class="heir-btn" data-relationship="maternal_niece" data-class="4">Maternal Niece</button>
+                            <button class="heir-btn" data-relationship="mothers_brother_son" data-class="4">Mother's brother's son</button>
+                            <button class="heir-btn" data-relationship="mothers_sister_son" data-class="4">Mother's sister's son</button>
+                            <button class="heir-btn" data-relationship="cognate_relative" data-class="4">Other Cognate Relative</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Heirs Display -->
+                <div class="selected-heirs-section">
+                    <h3>Selected Heirs</h3>
+                    <div id="selectedHeirsContainer">
+                        <p class="no-heirs-message">No heirs selected. Click on heir buttons above to add them.</p>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn3">Previous</button>
+                    <button class="btn btn--primary" id="nextBtn3">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Property Details -->
+    <div class="page" id="page4">
+        <div class="container">
+            <div class="form-card">
+                <h2>Property Details</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="totalEstate">Total estate value *</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" class="form-control" id="totalEstate" min="0" step="1000" required placeholder="100000">
+                    </div>
+                </div>
+
+                <!-- Deductions -->
+                <div class="form-group">
+                    <input type="checkbox" id="hasDeductions" name="hasDeductions">
+                    <label for="hasDeductions">Deduct funeral expenses and debts</label>
+                </div>
+                
+                <div id="deductionsDetails" class="form-group hidden">
+                    <label class="form-label" for="deductionAmount">Amount to deduct</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" class="form-control" id="deductionAmount" min="0">
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn4">Previous</button>
+                    <button class="btn btn--primary btn--lg" id="calculateBtn">Calculate Inheritance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Results -->
+    <div class="page" id="page5">
+        <div class="container">
+            <div class="results-card">
+                <h2>Hindu Succession Calculation Results</h2>
+                
+                <div class="results-summary" id="resultsSummary"></div>
+                
+                <div class="legal-hierarchy-info" id="hierarchyInfo"></div>
+                
+                <div class="results-breakdown" id="resultsBreakdown"></div>
+                
+                <div class="results-chart" style="position: relative; height: 400px;">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn5">Edit Previous Inputs</button>
+                    <button class="btn btn--secondary" id="printBtn">Print Results</button>
+                    <button class="btn btn--primary" id="newCalculationBtn">Start New Calculation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal hidden" id="loadingModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <h3>Calculating Legal Inheritance...</h3>
+            <p id="loadingTip">Applying Hindu Marriage Act 1955 validation rules...</p>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal hidden" id="errorModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>⚠️ Validation Error</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn--primary" id="closeErrorBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Marriage Validation Modal -->
+    <div class="modal hidden" id="marriageValidationModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>⚖️ Hindu Marriage Act 1955 Validation</h3>
+            <div id="marriageValidationMessage"></div>
+            <div class="modal-actions">
+                <button class="btn btn--outline" id="cancelMarriageBtn">Cancel</button>
+                <button class="btn btn--primary" id="proceedMarriageBtn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
